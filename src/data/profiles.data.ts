@@ -61,7 +61,7 @@ export const profilesData = [
         position: 'Web Developer',
         startDate: '2024-09-01',
         endDate: '2025-12-31',
-        description: 'Optics manufacturer; several international storefronts on 1C-Bitrix.',
+        description: 'Optics manufacturer; several international storefronts on PHP frameworks.',
         achievements: [
           'PHP modules for smart filters, bulk photo upload by 1C code, catalog property management',
           'Homepage: 2,445 ms → 1,432 ms (−41%), page weight −37%, JS files 23 → 13 — deferred and merged JS, image optimization (WebP/AVIF, lazy loading), caching',
@@ -85,6 +85,19 @@ export const profilesData = [
       },
     ],
     projects: [
+      {
+        name: 'hermitage-3d',
+        description:
+          'The Winter Palace (Hermitage) rebuilt in the browser: a classical facade generated from a typed grammar, lit by the real Saint Petersburg sky at load time.',
+        url: 'https://hermitage-3d.pages.dev',
+        repositoryUrl: 'https://github.com/vasyapym/hermitage-3d',
+        technologies: [
+          'TypeScript',
+          'three.js',
+          'WebGL2',
+          'Vite',
+        ],
+      },
       {
         name: 'quiet-index',
         description:
@@ -111,19 +124,6 @@ export const profilesData = [
           'Rust',
           'WebAssembly',
           'three.js',
-        ],
-      },
-      {
-        name: 'hermitage-3d',
-        description:
-          'The Winter Palace (Hermitage) rebuilt in the browser: a classical facade generated from a typed grammar, lit by the real Saint Petersburg sky at load time.',
-        url: 'https://hermitage-3d.pages.dev',
-        repositoryUrl: 'https://github.com/vasyapym/hermitage-3d',
-        technologies: [
-          'TypeScript',
-          'three.js',
-          'WebGL2',
-          'Vite',
         ],
       },
       {
