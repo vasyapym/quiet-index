@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: tools/package-lock.json }
       - working-directory: tools
+        env:
+          # onnxruntime-node's postinstall otherwise downloads ~700 MB of CUDA binaries
+          # from GitHub Releases on every run — flaky (504s), and useless without a GPU.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
         run: npm ci --no-audit --no-fund && npm run build
       - uses: actions/cache@v4
         with:

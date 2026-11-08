@@ -9,8 +9,7 @@ ENV CHECKPOINT_DISABLE=1 \
     PRISMA_HIDE_UPDATE_MESSAGE=1
 
 FROM base AS build
-ENV ONNXRUNTIME_NODE_INSTALL=skip \
-    ONNXRUNTIME_NODE_INSTALL_CUDA=skip \
+ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip \
     BRAIN_MODEL_DIR=/app/models
 COPY package.json package-lock.json ./
 COPY prisma ./prisma
