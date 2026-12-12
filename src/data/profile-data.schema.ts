@@ -36,7 +36,7 @@ const experienceSchema = z
 const projectSchema = z.object({
   name: nonEmpty,
   description: z.string().optional(),
-  url,
+  url: url.optional(),
   repositoryUrl: url.optional(),
   technologies: z.array(nonEmpty).default([]),
 });

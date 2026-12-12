@@ -53,8 +53,11 @@ export class Project {
   @Field(() => String, { nullable: true })
   description!: string | null;
 
-  @Field({ description: 'Ссылка на проект (демо, сайт или репозиторий)' })
-  url!: string;
+  @Field(() => String, {
+    nullable: true,
+    description: 'Ссылка на проект (демо, сайт или репозиторий); null — ссылка не публикуется',
+  })
+  url!: string | null;
 
   @Field(() => String, { nullable: true })
   repositoryUrl!: string | null;

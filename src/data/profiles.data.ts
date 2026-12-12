@@ -178,8 +178,6 @@ export const profilesData = [
         name: 'Webhook Delivery',
         description:
           'Workers claim jobs in parallel using FOR UPDATE SKIP LOCKED. If delivery fails, they retry with the same idempotency key.',
-        url: 'https://github.com/vasyapym',
-        repositoryUrl: 'https://github.com/vasyapym',
         technologies: [
           'Go',
           'PostgreSQL',
@@ -189,8 +187,6 @@ export const profilesData = [
       {
         name: 'Price List Comparison',
         description: 'Finds price changes in a single pass over two CSV files sorted by SKU.',
-        url: 'https://github.com/vasyapym',
-        repositoryUrl: 'https://github.com/vasyapym',
         technologies: [
           'Rust',
           'CLI',
