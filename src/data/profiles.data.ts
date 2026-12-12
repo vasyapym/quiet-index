@@ -14,6 +14,7 @@ export const profilesData = [
     location: 'Almaty, Kazakhstan (UTC+5)',
     email: 'vasyapym@gmail.com',
     links: [
+      { label: 'CV (in PDF)', url: 'https://vasyapym.github.io/cv/Vasily-Argounov-CV.pdf' },
       { label: 'GitHub', url: 'https://github.com/vasyapym' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/vasyapym' },
       { label: 'Telegram', url: 'https://t.me/vspmzx' },
