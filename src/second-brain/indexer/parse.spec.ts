@@ -89,6 +89,18 @@ describe("parseNote", () => {
     expect(parseNote(raw, "t.md").tags).toEqual(["Ok_tag-1", "Start", "Tabbed"]);
   });
 
+  it("strips NUL characters from frontmatter and body before Postgres storage", () => {
+    const raw = '---\ntitle: "Bad\u0000title"\ntags: [nul\u0000tag]\n---\n# Head\u0000ing\n\nB\u0000ody\n';
+    const note = parseNote(raw, "Notes/Nul.md");
+    expect(note.frontmatter.title).toBe("Badtitle");
+    expect(note.frontmatter.title).not.toContain("\u0000");
+    expect(note.frontmatter.tags).toEqual(["nultag"]);
+    expect(note.title).toBe("Badtitle");
+    expect(note.body).toBe("# Heading\n\nBody\n");
+    expect(note.tags).toEqual(["nultag"]);
+    expect(JSON.stringify(note)).not.toContain("\\u0000");
+  });
+
   it("normalises frontmatter tag strings and dedups against inline tags", () => {
     const raw = '---\ntags: "#alpha, beta"\naliases:\n  - One\n  - Two\n---\nText #beta #alpha #gamma\n';
     const note = parseNote(raw, "n.md");

@@ -30,7 +30,12 @@ const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})/;
 const FENCE_CLOSE = /^ {0,3}(`{3,}|~{3,})[ \t\r]*$/;
 
 export function parseNote(raw: string, path: string): ParsedNote {
-  const { frontmatter, body, yamlError } = readFrontmatter(raw);
+  // PostgreSQL rejects U+0000 in text and jsonb columns; one NUL anywhere in a
+  // note (for example UTF-16 bytes pasted into markdown) aborts the whole
+  // store-note transaction (Prisma P2010). Strip them before parsing so a bad
+  // file cannot wedge the indexer permanently; the raw file hash stays unchanged.
+  const text = raw.replace(/\u0000/g, "");
+  const { frontmatter, body, yamlError } = readFrontmatter(text);
   const codeless = stripCode(body);
   const name = path.slice(path.lastIndexOf("/") + 1).replace(/\.md$/i, "");
   const h1 = FIRST_H1.exec(codeless);

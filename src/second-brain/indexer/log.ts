@@ -54,6 +54,7 @@ function formatEtaMinutes(min: number): string {
 export interface RedactedError {
   name: string;
   code?: string;
+  sqlstate?: string;
 }
 
 /** Strips everything that could leak content: message, stack, paths. */
@@ -66,5 +67,16 @@ export function redactError(err: unknown): RedactedError {
   const out: RedactedError = { name };
   const code = (err as { code?: unknown } | null)?.code;
   if (typeof code === 'string') out.code = code;
+  // Prisma P2010 carries the Postgres SQLSTATE in meta.code (e.g. 22P05 for a
+  // jsonb \u0000 escape). Generic five-character code only; meta.message can
+  // echo the failed query and must never reach the log.
+  const meta = (err as { meta?: unknown } | null)?.meta;
+  const sqlstate =
+    meta !== null && typeof meta === 'object'
+      ? (meta as { code?: unknown }).code
+      : undefined;
+  if (typeof sqlstate === 'string' && /^[0-9A-Z]{5}$/.test(sqlstate)) {
+    out.sqlstate = sqlstate;
+  }
   return out;
 }

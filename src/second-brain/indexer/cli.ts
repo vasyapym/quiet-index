@@ -39,7 +39,8 @@ function fail(err: unknown): void {
     err instanceof RangeError || err instanceof TypeError
       ? err.message + ' at ' + String((err as Error).stack || '').split('\n').slice(1, 4).join(' | ')
       : '';
-  console.error(`index: error name=${red.name} code=${red.code ?? ''}${extra ? ' ' + extra : ''}`);
+  const sqlstate = red.sqlstate ? ` sqlstate=${red.sqlstate}` : '';
+  console.error(`index: error name=${red.name} code=${red.code ?? ''}${sqlstate}${extra ? ' ' + extra : ''}`);
   process.exit(1);
 }
 

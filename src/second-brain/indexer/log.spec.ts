@@ -93,6 +93,25 @@ describe('redactError', () => {
     expect(out.code).toBeUndefined();
   });
 
+  it('keeps a safe Postgres SQLSTATE from meta but never meta.message', () => {
+    const err = Object.assign(new Error('raw query failed'), {
+      code: 'P2010',
+      meta: { code: '22P05', message: 'secret note content /vault/private.md' },
+    });
+    const out = redactError(err);
+    expect(out).toEqual({ name: 'Error', code: 'P2010', sqlstate: '22P05' });
+    expect(JSON.stringify(out)).not.toContain('secret');
+    expect(JSON.stringify(out)).not.toContain('private.md');
+  });
+
+  it('drops meta values that are not five-character SQLSTATE codes', () => {
+    const err = Object.assign(new Error('bad'), {
+      code: 'P2010',
+      meta: { code: 'not-a-state', message: 'leak' },
+    });
+    expect(redactError(err)).toEqual({ name: 'Error', code: 'P2010' });
+  });
+
   it('survives non-error values', () => {
     expect(redactError('oops /tmp/leak.md').name).toBe('String');
     expect(JSON.stringify(redactError('oops /tmp/leak.md'))).not.toContain('leak');
