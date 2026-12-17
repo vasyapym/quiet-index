@@ -6,6 +6,7 @@ const profileInclude = {
   links: { orderBy: { sortOrder: 'asc' } },
   skills: { orderBy: { sortOrder: 'asc' } },
   experiences: { orderBy: { sortOrder: 'asc' } },
+  educations: { orderBy: { sortOrder: 'asc' } },
   projects: { orderBy: { sortOrder: 'asc' } },
 } satisfies Prisma.ProfileInclude;
 

@@ -118,6 +118,29 @@ export const profilesData = [
         ],
       },
     ],
+    education: [
+      {
+        institution: 'NEFU',
+        degree: 'Postgraduate studies',
+        field: 'Linguistics: Theory of Text',
+        startYear: 2020,
+        endYear: 2024,
+      },
+      {
+        institution: 'NEFU',
+        degree: 'MA',
+        field: 'Linguistics',
+        startYear: 2018,
+        endYear: 2020,
+      },
+      {
+        institution: 'NEFU',
+        degree: 'BA',
+        field: 'English Philology',
+        startYear: 2014,
+        endYear: 2018,
+      },
+    ],
     projects: [
       {
         name: 'hermitage-3d',

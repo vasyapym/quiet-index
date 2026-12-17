@@ -16,6 +16,7 @@ const profile: Profile = {
   links: [],
   skills: [],
   experience: [],
+  education: [],
   projects: [],
 };
 

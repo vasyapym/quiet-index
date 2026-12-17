@@ -41,6 +41,7 @@ async function main(): Promise<void> {
           await tx.link.deleteMany({ where: { profileId } });
           await tx.skill.deleteMany({ where: { profileId } });
           await tx.experience.deleteMany({ where: { profileId } });
+          await tx.education.deleteMany({ where: { profileId } });
           await tx.project.deleteMany({ where: { profileId } });
 
           await tx.link.createMany({
@@ -61,6 +62,18 @@ async function main(): Promise<void> {
               description: e.description ?? null,
               startDate: parseDate(e.startDate),
               endDate: e.endDate ? parseDate(e.endDate) : null,
+            })),
+          });
+
+          await tx.education.createMany({
+            data: p.education.map((ed, i) => ({
+              profileId,
+              sortOrder: i,
+              institution: ed.institution,
+              degree: ed.degree,
+              field: ed.field,
+              startYear: ed.startYear,
+              endYear: ed.endYear,
             })),
           });
 

@@ -33,6 +33,19 @@ const experienceSchema = z
     path: ['endDate'],
   });
 
+const educationSchema = z
+  .object({
+    institution: nonEmpty,
+    degree: nonEmpty,
+    field: nonEmpty,
+    startYear: z.number().int().min(1900).max(2100),
+    endYear: z.number().int().min(1900).max(2100),
+  })
+  .refine((e) => e.endYear >= e.startYear, {
+    message: 'endYear не может быть раньше startYear',
+    path: ['endYear'],
+  });
+
 const projectSchema = z.object({
   name: nonEmpty,
   description: z.string().optional(),
@@ -53,6 +66,7 @@ const profileSchema = z
     links: z.array(linkSchema).default([]),
     skills: z.array(skillSchema).default([]),
     experience: z.array(experienceSchema).default([]),
+    education: z.array(educationSchema).default([]),
     projects: z.array(projectSchema).default([]),
   })
   .superRefine((p, ctx) => {

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { escapeHtml, formatDate } from '../common/html.util';
-import { Experience, Link, Profile, Project, Skill } from './models/profile.models';
+import { Education, Experience, Link, Profile, Project, Skill } from './models/profile.models';
 
 const e = escapeHtml;
 
@@ -87,6 +87,7 @@ export class ProfileCardView {
       this.renderLinks(p.links),
       this.renderSkills(p.skills),
       this.renderExperience(p.experience),
+      this.renderEducation(p.education),
       this.renderProjects(p.projects),
       this.renderContact(status ?? null),
     ]
@@ -169,6 +170,20 @@ ${ach}
       })
       .join('');
     return this.section('experience', 'Work', `<div class="stack">${body}</div>`);
+  }
+
+  private renderEducation(items: Education[] | null | undefined): string {
+    if (!items?.length) return '';
+    const body = items
+      .map((x) => {
+        const meta = `${x.startYear} — ${x.endYear}`;
+        return `<article>
+<h3>${e(x.institution)}<span class="org"> · ${e(x.degree)}, ${e(x.field)}</span></h3>
+<p class="meta">${e(meta)}</p>
+</article>`;
+      })
+      .join('');
+    return this.section('education', 'Education', `<div class="stack">${body}</div>`);
   }
 
   private renderProjects(items: Project[] | null | undefined): string {

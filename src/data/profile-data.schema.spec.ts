@@ -37,6 +37,15 @@ describe('parseProfilesData', () => {
     expect(() => parseProfilesData([p])).toThrow(/endDate/);
   });
 
+  it('отклоняет endYear раньше startYear', () => {
+    const p = base({
+      education: [
+        { institution: 'NEFU', degree: 'BA', field: 'English Philology', startYear: 2018, endYear: 2014 },
+      ],
+    });
+    expect(() => parseProfilesData([p])).toThrow(/endYear/);
+  });
+
   it('отклоняет неверный формат даты и slug', () => {
     expect(() =>
       parseProfilesData([base({ experience: [{ company: 'C', position: 'P', startDate: '2022-13-01' }] })]),
@@ -59,6 +68,7 @@ describe('parseProfilesData', () => {
     expect(p.skills).toEqual([]);
     expect(p.links).toEqual([]);
     expect(p.experience).toEqual([]);
+    expect(p.education).toEqual([]);
     expect(p.projects).toEqual([]);
   });
 });

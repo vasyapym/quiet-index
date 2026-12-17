@@ -32,6 +32,18 @@ const record: ProfileRecord = {
       sortOrder: 0,
     },
   ],
+  educations: [
+    {
+      id: 1,
+      profileId: 1,
+      institution: 'NEFU',
+      degree: 'BA',
+      field: 'English Philology',
+      startYear: 2014,
+      endYear: 2018,
+      sortOrder: 0,
+    },
+  ],
   projects: [
     {
       id: 1,
@@ -92,6 +104,21 @@ describe('ProfileService', () => {
     expect(service.filterSkills(record.skills, 'languages').map((s) => s.name)).toEqual(['TS']);
     expect(service.filterSkills(record.skills, null)).toHaveLength(2);
     expect(service.filterSkills(record.skills, 'nope')).toEqual([]);
+  });
+
+  it('маппит образование', async () => {
+    const { service, repo } = makeService();
+    repo.findPrimary.mockResolvedValue(record);
+    const p = await service.getProfile();
+    expect(p?.education).toEqual([
+      {
+        institution: 'NEFU',
+        degree: 'BA',
+        field: 'English Philology',
+        startYear: 2014,
+        endYear: 2018,
+      },
+    ]);
   });
 
   it('маппит проекты и ссылки', async () => {

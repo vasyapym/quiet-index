@@ -53,6 +53,13 @@ export class ProfileService {
         isCurrent: isCurrentExperience(e, now),
         durationInMonths: durationInMonths(e, now),
       })),
+      education: r.educations.map((ed) => ({
+        institution: ed.institution,
+        degree: ed.degree,
+        field: ed.field,
+        startYear: ed.startYear,
+        endYear: ed.endYear,
+      })),
       projects: r.projects.map((p) => ({
         name: p.name,
         description: p.description,

@@ -23,6 +23,15 @@ const base: Profile = {
       durationInMonths: 11,
     },
   ],
+  education: [
+    {
+      institution: 'NEFU',
+      degree: 'BA',
+      field: 'English Philology',
+      startYear: 2014,
+      endYear: 2018,
+    },
+  ],
   projects: [
     {
       name: 'vasyapym.github.io',
@@ -84,6 +93,35 @@ describe('ProfileCardView', () => {
     expect(html).toContain('First paragraph.\n\nSecond paragraph.');
   });
 
+  it('renders the education row with degree, field and years after work and before projects', () => {
+    const html = view.render(base);
+    expect(html).toContain('<h2 id="education-h">Education</h2>');
+    expect(html).toContain(
+      '<h3>NEFU<span class="org"> · BA, English Philology</span></h3>',
+    );
+    expect(html).toContain('<p class="meta">2014 — 2018</p>');
+    expect(html.indexOf('id="education"')).toBeGreaterThan(html.indexOf('id="experience"'));
+    expect(html.indexOf('id="education"')).toBeLessThan(html.indexOf('id="projects"'));
+  });
+
+  it('escapes hostile education values', () => {
+    const html = view.render({
+      ...base,
+      education: [
+        {
+          institution: '<b>NEFU</b>',
+          degree: 'BA',
+          field: '<script>alert(1)</script>',
+          startYear: 2014,
+          endYear: 2018,
+        },
+      ],
+    });
+    expect(html).not.toContain('<b>NEFU</b>');
+    expect(html).not.toContain('<script>alert(1)');
+    expect(html).toContain('&lt;b&gt;NEFU&lt;/b&gt;');
+  });
+
   it('renders achievements, project technologies and repo links', () => {
     const html = view.render(base);
     expect(html).toContain('Integrated 1C and the website via CommerceML.');
@@ -124,10 +162,18 @@ describe('ProfileCardView', () => {
   });
 
   it('omits data-driven sections with no data, keeps the contact form', () => {
-    const html = view.render({ ...base, links: [], skills: [], experience: [], projects: [] });
+    const html = view.render({
+      ...base,
+      links: [],
+      skills: [],
+      experience: [],
+      education: [],
+      projects: [],
+    });
     expect(html).not.toContain('Links</h2>');
     expect(html).not.toContain('Skills</h2>');
     expect(html).not.toContain('Work</h2>');
+    expect(html).not.toContain('Education</h2>');
     expect(html).not.toContain('Projects</h2>');
     expect(html).toContain('Contact</h2>');
     expect(html).toContain('mailto:');

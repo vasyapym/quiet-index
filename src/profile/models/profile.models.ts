@@ -1,4 +1,4 @@
-import { Field, GraphQLISODateTime, ID, ObjectType } from '@nestjs/graphql';
+import { Field, GraphQLISODateTime, ID, Int, ObjectType } from '@nestjs/graphql';
 
 @ObjectType({ description: 'Ссылка на профессиональный ресурс' })
 export class Link {
@@ -43,6 +43,24 @@ export class Experience {
 
   @Field(() => Number, { description: 'Длительность в месяцах (включительно)' })
   durationInMonths!: number;
+}
+
+@ObjectType({ description: 'Образование' })
+export class Education {
+  @Field()
+  institution!: string;
+
+  @Field({ description: 'Уровень или программа: BA, MA, аспирантура...' })
+  degree!: string;
+
+  @Field({ description: 'Направление или специальность' })
+  field!: string;
+
+  @Field(() => Int)
+  startYear!: number;
+
+  @Field(() => Int)
+  endYear!: number;
 }
 
 @ObjectType({ description: 'Проект' })
@@ -96,6 +114,9 @@ export class Profile {
 
   @Field(() => [Experience])
   experience!: Experience[];
+
+  @Field(() => [Education])
+  education!: Education[];
 
   @Field(() => [Project])
   projects!: Project[];
