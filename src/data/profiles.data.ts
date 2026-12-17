@@ -120,21 +120,21 @@ export const profilesData = [
     ],
     education: [
       {
-        institution: 'NEFU',
+        institution: 'Ammosov North-Eastern Federal University',
         degree: 'Postgraduate studies',
         field: 'Linguistics: Theory of Text',
         startYear: 2020,
         endYear: 2024,
       },
       {
-        institution: 'NEFU',
+        institution: 'Ammosov North-Eastern Federal University',
         degree: 'MA',
         field: 'Linguistics',
         startYear: 2018,
         endYear: 2020,
       },
       {
-        institution: 'NEFU',
+        institution: 'Ammosov North-Eastern Federal University',
         degree: 'BA',
         field: 'English Philology',
         startYear: 2014,
